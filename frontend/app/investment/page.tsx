@@ -35,7 +35,7 @@ export default function InvestmentPage() {
     // Fetch investment data
     const fetchData = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/investment', {
+        const res = await fetch('https://tesla-bnej.onrender.com', {
           headers: { Authorization: `Bearer ${token}` }
         });
 
