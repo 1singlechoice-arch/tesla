@@ -85,7 +85,6 @@ export default function InvestmentPage() {
   }
 
   const isPositive = data.change >= 0;
-  const initialAmount = data.initial || 10000000;
 
   return (
     <div className="min-h-screen pt-20 px-6 py-12">
@@ -105,7 +104,7 @@ export default function InvestmentPage() {
             </span>
           </div>
           <p className={`text-lg ${isPositive ? 'text-green-400' : 'text-red-400'}`}>
-            {isPositive ? '+' : ''}${data.change.toLocaleString('en-US', { minimumFractionDigits: 2 })} from initial ${initialAmount.toLocaleString('en-US')}
+            {isPositive ? '+' : ''}${data.change.toLocaleString('en-US', { minimumFractionDigits: 2 })} from initial $10,000
           </p>
         </div>
 

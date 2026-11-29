@@ -2,7 +2,7 @@ const express = require('express');
 const jwt = require('jsonwebtoken');
 const router = express.Router();
 
-const INITIAL_BALANCE = 10000;
+const INITIAL_BALANCE = 10000000;
 const RATE_PER_HOUR = 100;          // $100 per hour
 const POINT_INTERVAL_MS = 3000;     // chart point spacing (matches frontend polling)
 const HISTORY_POINTS = 50;
