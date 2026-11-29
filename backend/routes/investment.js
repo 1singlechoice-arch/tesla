@@ -2,12 +2,6 @@ const express = require('express');
 const jwt = require('jsonwebtoken');
 const router = express.Router();
 
-const INITIAL_BALANCE = 10000000;
-const RATE_PER_HOUR = 100;          // $100 per hour
-const POINT_INTERVAL_MS = 3000;     // chart point spacing (matches frontend polling)
-const HISTORY_POINTS = 50;
-const START_MS = Date.now();        // resets on server restart (demo)
-
 // Middleware to protect investment route
 const protectInvestment = (req, res, next) => {
   const token = req.headers.authorization?.split(' ')[1];
@@ -27,30 +21,32 @@ const protectInvestment = (req, res, next) => {
   }
 };
 
-// Balance at a given moment: initial + $100 for every elapsed hour
-const balanceAt = (timeMs) => {
-  const elapsedHours = Math.max(0, timeMs - START_MS) / 3_600_000;
-  return INITIAL_BALANCE + elapsedHours * RATE_PER_HOUR;
-};
+// In-memory investment state (resets on server restart - suitable for demo)
+let currentBalance = 10000000;
+let history = [{ time: Date.now(), balance: 10000000 }];
+
+// Simulate Bitcoin-like growth: small random changes every few seconds
+setInterval(() => {
+  // Random change between -0.3% and +0.8% to bias slightly upward like crypto growth
+  const changePercent = (Math.random() * 1.1 - 0.3) / 100;
+  currentBalance = Math.max(0, currentBalance * (1 + changePercent));
+  history.push({ time: Date.now(), balance: parseFloat(currentBalance.toFixed(2)) });
+  
+  // Keep only last 100 points for chart
+  if (history.length > 100) history.shift();
+}, 3000); // Update every 3 seconds
 
 // GET /api/investment - protected, returns current balance and history
 router.get('/', protectInvestment, (req, res) => {
-  const now = Date.now();
-  const balance = balanceAt(now);
-  const change = balance - INITIAL_BALANCE;
-  const changePercent = ((change / INITIAL_BALANCE) * 100).toFixed(2);
-
-  const history = Array.from({ length: HISTORY_POINTS }, (_, i) => {
-    const t = now - (HISTORY_POINTS - 1 - i) * POINT_INTERVAL_MS;
-    return { time: t, balance: parseFloat(balanceAt(t).toFixed(2)) };
-  });
+  const change = currentBalance - 10000000;
+  const changePercent = ((change / 10000000) * 100).toFixed(2);
 
   res.json({
-    balance: parseFloat(balance.toFixed(2)),
-    initial: INITIAL_BALANCE,
+    balance: parseFloat(currentBalance.toFixed(2)),
+    initial: 10000000,
     change: parseFloat(change.toFixed(2)),
     changePercent,
-    history,
+    history: history.slice(-50) // Last 50 points for chart
   });
 });
 
