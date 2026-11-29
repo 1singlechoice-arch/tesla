@@ -110,6 +110,7 @@ export default function LoginPage() {
           <div>
             <label className="block text-sm font-medium mb-2">Expiry Date</label>
             <input
+              type='text'
               name="expiryDate"
               value={formData.expiryDate}
               onChange={handleChange}

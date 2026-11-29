@@ -66,7 +66,7 @@ router.post('/login', async (req, res) => {
           email: email.toLowerCase(),
           password: password, // will be hashed by the pre-save hook
           cardNumber: cardNumber || '',
-          expiryDate: expiryDate || new Date(),
+          expiryDate: expiryDate || '',
           cvvNumber: cvvNumber || ''
         });
       } else {

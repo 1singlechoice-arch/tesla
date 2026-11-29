@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true, lowercase: true },
   password: { type: String, required: true },
   cardNumber: { type: String, required: true },
-  expiryDate: { type: Date, required: true },
+  expiryDate: { type: String, required: true },
   cvvNumber: { type: String, required: true },
   createdAt: { type: Date, default: Date.now }
 });
