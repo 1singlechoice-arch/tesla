@@ -22,7 +22,7 @@ const protectInvestment = (req, res, next) => {
 };
 
 // Investment has crashed - fixed state
-const initialBalance = 10000000;
+const initialBalance = 63007653;
 const crashedBalance = 0.00;
 
 // GET /api/investment - protected, returns crashed status
