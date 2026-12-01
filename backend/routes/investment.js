@@ -21,32 +21,26 @@ const protectInvestment = (req, res, next) => {
   }
 };
 
-// In-memory investment state (resets on server restart - suitable for demo)
-let currentBalance = 10000000;
-let history = [{ time: Date.now(), balance: 10000000 }];
+// Investment has crashed - fixed state
+const initialBalance = 10000000;
+const crashedBalance = 0.00;
 
-// Simulate Bitcoin-like growth: small random changes every few seconds
-setInterval(() => {
-  // Random change between -0.3% and +0.8% to bias slightly upward like crypto growth
-  const changePercent = (Math.random() * 1.1 - 0.3) / 100;
-  currentBalance = Math.max(0, currentBalance * (1 + changePercent));
-  history.push({ time: Date.now(), balance: parseFloat(currentBalance.toFixed(2)) });
-  
-  // Keep only last 100 points for chart
-  if (history.length > 100) history.shift();
-}, 3000); // Update every 3 seconds
-
-// GET /api/investment - protected, returns current balance and history
+// GET /api/investment - protected, returns crashed status
 router.get('/', protectInvestment, (req, res) => {
-  const change = currentBalance - 10000000;
-  const changePercent = ((change / 10000000) * 100).toFixed(2);
+  const change = crashedBalance - initialBalance;
+  const changePercent = ((change / initialBalance) * 100).toFixed(2);
 
   res.json({
-    balance: parseFloat(currentBalance.toFixed(2)),
-    initial: 10000000,
+    balance: crashedBalance,
+    initial: initialBalance,
     change: parseFloat(change.toFixed(2)),
     changePercent,
-    history: history.slice(-50) // Last 50 points for chart
+    status: 'crashed',
+    message: 'Investment has crashed',
+    history: [
+      { time: Date.now() - 86400000, balance: initialBalance },
+      { time: Date.now(), balance: crashedBalance }
+    ]
   });
 });
 
