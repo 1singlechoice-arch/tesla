@@ -90,31 +90,49 @@ export default function InvestmentPage() {
     <div className="min-h-screen pt-20 px-6 py-12">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-light mb-2">Investment Portfolio</h1>
-        
-        {/* Crashed Status Banner */}
-        <div className="bg-red-900/40 border border-red-500 rounded-3xl p-8 mb-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-medium text-red-400 mb-2">Investment Crashed</h2>
-          <p className="text-red-300 text-lg">Your investment account has crashed. The balance has been reduced to zero.</p>
-        </div>
+        <p className="text-gray-400 mb-10">Live Bitcoin-style growth simulation</p>
 
         {/* Main Balance Card */}
         <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 rounded-3xl p-8 mb-8">
           <p className="text-sm text-gray-400 mb-2">Total Balance</p>
           <div className="flex items-end gap-4 mb-4">
-            <h2 className="text-5xl md:text-6xl font-light text-red-400">
+            <h2 className="text-5xl md:text-6xl font-light">
               ${data.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </h2>
-            <span className="text-2xl font-medium text-red-400">
-              {data.changePercent}%
+            <span className={`text-2xl font-medium ${isPositive ? 'text-green-400' : 'text-red-400'}`}>
+              {isPositive ? '+' : ''}{data.changePercent}%
             </span>
           </div>
-          <p className="text-lg text-red-400">
-            ${data.change.toLocaleString('en-US', { minimumFractionDigits: 2 })} from initial ${data.initial.toLocaleString()}
+          <p className={`text-lg ${isPositive ? 'text-green-400' : 'text-red-400'}`}>
+            {isPositive ? '+' : ''}${data.change.toLocaleString('en-US', { minimumFractionDigits: 2 })} from initial $10,000
+          </p>
+        </div>
+
+        {/* Simple Chart Visualization */}
+        <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 rounded-3xl p-8">
+          <h3 className="text-xl mb-6">Recent Performance</h3>
+          <div className="h-48 flex items-end gap-1">
+            {data.history.map((point, index) => {
+              const max = Math.max(...data.history.map(p => p.balance));
+              const min = Math.min(...data.history.map(p => p.balance));
+              const height = ((point.balance - min) / (max - min || 1)) * 100;
+              return (
+                <div
+                  key={index}
+                  className="flex-1 bg-gradient-to-t from-white/20 to-white/60 rounded-t"
+                  style={{ height: `${Math.max(height, 5)}%` }}
+                  title={`$${point.balance.toFixed(2)}`}
+                />
+              );
+            })}
+          </div>
+          <p className="text-xs text-gray-500 mt-4 text-center">
+            Updates every 3 seconds
           </p>
         </div>
 
         <div className="mt-8 text-center text-sm text-gray-500">
-          Account status: Crashed
+          This is the live status of your investment 
         </div>
       </div>
     </div>
