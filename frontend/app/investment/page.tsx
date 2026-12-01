@@ -84,7 +84,7 @@ export default function InvestmentPage() {
     );
   }
 
-    const isPositive = data.change >= 0;
+  const isPositive = data.change >= 0;
 
   return (
     <div className="min-h-screen pt-20 px-6 py-12">
@@ -119,3 +119,4 @@ export default function InvestmentPage() {
       </div>
     </div>
   );
+}
